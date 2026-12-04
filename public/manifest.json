@@ -1,0 +1,18 @@
+{
+  "name": "QuietSolve — 도서관 무음 수학·과학 해설",
+  "short_name": "QuietSolve",
+  "description": "촬영음 없는 무음 카메라로 문제를 찍고 Wolfram Alpha 단계별 풀이와 Gemini 4 Hydrogen 세부 해설을 확인하세요.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

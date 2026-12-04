@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3efe7;
+  --bg-scrim: rgba(17, 19, 21, 0.45);
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.22);
+  --accent-wolfram: #0f766e;
+  --accent-wolfram-soft: rgba(15, 118, 110, 0.1);
+  --accent-hydrogen: #b45309;
+  --accent-hydrogen-soft: rgba(180, 83, 9, 0.11);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --img-outline: rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px rgba(24, 24, 27, 0.05);
+  --shadow-sheet: 0 -8px 32px rgba(24, 24, 27, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #111315;
+  --bg-surface: #191c1f;
+  --bg-elevated: #22262a;
+  --bg-scrim: rgba(0, 0, 0, 0.56);
+  --text-primary: #f2f0eb;
+  --text-secondary: #a4a8b0;
+  --text-muted: #7d828c;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent-wolfram: #2dd4bf;
+  --accent-wolfram-soft: rgba(45, 212, 191, 0.12);
+  --accent-hydrogen: #f59e0b;
+  --accent-hydrogen-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --img-outline: rgba(255, 255, 255, 0.1);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.48);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Neutral image inset outline (make-interfaces-feel-better) */
+.img-frame {
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+
+/* Tactile press feedback (emil-design-eng) */
+.pressable {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.step-card {
+  transition-property: transform, background-color, border-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.step-card:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--bg-elevated);
+  }
+  .step-card:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+/* Subtle staggered entrance for Wolfram steps */
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-enter {
+  opacity: 0;
+  animation: stepEnter 240ms var(--ease-out) forwards;
+}
+
+/* Modal & sheet entrance (never scale(0)) */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter 220ms var(--ease-out) forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheetSlideUp 260ms var(--ease-drawer) forwards;
+}
+
+@keyframes drawerSlideLeft {
+  from {
+    opacity: 0.6;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-enter {
+  animation: drawerSlideLeft 240ms var(--ease-out) forwards;
+}
+
+/* Silent visual shutter feedback — zero audio, subtle border pulse */
+@keyframes silentCapturePulse {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.silent-pulse {
+  animation: silentCapturePulse 180ms var(--ease-out) forwards;
+}
+
+/* Streaming cursor pulse */
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  border-radius: 2px;
+  background-color: var(--accent-hydrogen);
+  animation: caretBlink 900ms ease-in-out infinite;
+}
+
+/* KaTeX overflow protection on mobile */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  margin: 0.5rem 0;
+  max-width: 100%;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active:not(:disabled),
+  .step-card:active {
+    transform: none;
+  }
+  .step-enter,
+  .modal-enter,
+  .sheet-enter,
+  .drawer-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
